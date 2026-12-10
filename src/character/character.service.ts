@@ -9,7 +9,7 @@ import { Repository } from 'typeorm';
 export class CharacterService {
   constructor(
     @InjectRepository(Character)
-    private readonly classeRepository: Repository<Character>,
+    private readonly characterRepository: Repository<Character>,
   ) {}
 
   create(createClasseDto: CreateCharacterDto) {
@@ -17,15 +17,15 @@ export class CharacterService {
     classe.name = createClasseDto.name;
     classe.description = createClasseDto.description;
     classe.image = createClasseDto.image;
-    return this.classeRepository.save(classe);
+    return this.characterRepository.save(classe);
   }
 
   async findAll(): Promise<Character[]> { 
-    return await this.classeRepository.find();
+    return await this.characterRepository.find();
   }
 
   async findOne(id: number): Promise<Character | null> {
-    return await this.classeRepository.findOne({ where: {id}, relations: {skills: true},});
+    return await this.characterRepository.findOne({ where: {id}, relations: {skills: true},});
   }
 
   update(id: number, updateclasseDto: UpdateCharacterDto) {
@@ -34,10 +34,10 @@ export class CharacterService {
     classe.description = updateclasseDto.description;
     classe.image = updateclasseDto.image;
     classe.id = id;
-    return this.classeRepository.save(classe);
+    return this.characterRepository.save(classe);
   }
 
   remove(id: number) {
-    return this.classeRepository.delete(id);
+    return this.characterRepository.delete(id);
   }
 }
