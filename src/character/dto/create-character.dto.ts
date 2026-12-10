@@ -1,9 +1,7 @@
-import { PartialType } from '@nestjs/mapped-types';
-import { CreateClasseDto } from './create-classe.dto';
-import { IsNotEmpty, IsString } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
+import { IsNotEmpty, IsString } from 'class-validator';
 
-export class UpdateClasseDto extends PartialType(CreateClasseDto) {
+export class CreateCharacterDto {
   @ApiProperty()
   @IsString()
   @IsNotEmpty()

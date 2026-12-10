@@ -24,5 +24,5 @@ export class CreateSkillDto {
   @ApiProperty()
   @IsNumber()
   @IsNotEmpty()
-  classesId: number;
+  characterId: number;
 }

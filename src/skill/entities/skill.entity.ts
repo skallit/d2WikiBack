@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { Classe } from 'src/classe/entities/classe.entity';
+import { Character } from 'src/character/entities/character.entity';
 import {
   Entity,
   Column,
@@ -28,9 +28,11 @@ export class Skill {
 
   @ApiProperty()
   @Column()
-  classesId: number;
+  characterId: number;
 
-  @ManyToOne(() => Classe, (classes) => classes.id)
-  @JoinColumn({ name: 'classesId' })
-  classes: Classe[];
+  @ManyToOne(() => Character, (character) => character.skills, {
+    onDelete: 'CASCADE'
+  })
+  @JoinColumn({ name: 'characterId' })
+  character: Character;
 }

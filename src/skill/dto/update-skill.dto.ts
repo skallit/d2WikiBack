@@ -22,5 +22,5 @@ export class UpdateSkillDto extends PartialType(CreateSkillDto) {
   @ApiProperty()
   @IsNumber()
   @IsNotEmpty()
-  classesId: number;
+  characterId: number;
 }
